@@ -1,0 +1,990 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOULT — Rebranding studio</title>
+<meta name="description" content="MOULT is a rebranding studio. We rebuild brands that have outgrown their skin and keep what people already love.">
+<meta name="theme-color" content="#0F0E0D">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="MOULT — Rebranding studio">
+<meta property="og:description" content="New skin. Same soul. A rebranding studio for brands that have outgrown their skin.">
+<meta property="og:image" content="assets/img/case-berg-after.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;800&family=Onest:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* ============ System ============ */
+:root{
+  --bg:#0F0E0D;          /* page */
+  --card:#191715;        /* dark card */
+  --bone:#EEE8DF;        /* light surface / text on dark */
+  --mute:rgba(238,232,223,.62);
+  --faint:rgba(238,232,223,.38);
+  --line:rgba(238,232,223,.12);
+  --acc:#E2582B;         /* ember */
+  --acc-press:#C9481F;
+  --clay:#C9A48A;        /* warm 1 */
+  --warm:#2A2420;        /* warm 2 */
+
+  --r-card:10px;
+  --r-tile:6px;
+  --gap:12px;
+  --pad:clamp(20px,3vw,44px);
+  --sec:clamp(56px,7vw,112px);
+  --head:clamp(24px,3vw,40px);
+
+  --ease:cubic-bezier(.23,1,.32,1);
+  --ease-io:cubic-bezier(.77,0,.175,1);
+  --font:'Hanken Grotesk','Onest',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+main section[id]{scroll-margin-top:84px}
+body{margin:0;background:var(--bg);color:var(--bone);font:400 16px/1.55 var(--font);
+  -webkit-font-smoothing:antialiased;overflow-x:clip}
+img,video{display:block;max-width:100%}
+img{height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:var(--r-tile)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+h1,h2,h3,p{margin:0}
+h1,h2{text-wrap:balance}
+p{text-wrap:pretty}
+.ico{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.eyebrow{font-size:13px;font-weight:500;letter-spacing:.02em;color:var(--mute)}
+
+/* ============ Buttons ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:48px;padding:0 20px;
+  border-radius:var(--r-tile);font-size:15px;font-weight:600;letter-spacing:-.005em;white-space:nowrap;
+  transition:transform 160ms var(--ease),background-color 200ms var(--ease),color 200ms var(--ease),border-color 200ms var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn .ico{font-size:16px;transition:transform 260ms var(--ease)}
+.btn--acc{background:var(--acc);color:#fff}
+.btn--line{border:1px solid rgba(238,232,223,.3);color:var(--bone)}
+@media (hover:hover) and (pointer:fine){
+  .btn--acc:hover{background:#EC6537}
+  .btn--acc:hover .ico-plus{transform:rotate(90deg)}
+  .btn--line:hover{border-color:var(--bone);background:rgba(238,232,223,.06)}
+  .btn--line:hover .ico-arrow{transform:translateX(3px)}
+}
+
+/* ============ Menu ============ */
+.nav{position:fixed;z-index:70;top:var(--gap);left:var(--gap);right:var(--gap);height:64px;
+  display:flex;align-items:center;gap:24px;padding:0 10px 0 22px;border-radius:var(--r-card);
+  background:rgba(25,23,21,0);border:1px solid transparent;
+  transition:background-color 360ms var(--ease),border-color 360ms var(--ease)}
+.nav.is-solid{background:var(--card);border-color:var(--line)}
+.logo{display:inline-flex;align-items:flex-start;gap:3px;font-weight:800;font-size:22px;letter-spacing:-.04em;line-height:1}
+.logo i{width:7px;height:7px;border-radius:50%;background:var(--acc);margin-top:1px}
+.nav-links{display:flex;gap:4px;margin:0 auto;list-style:none;padding:0;position:absolute;left:50%;transform:translateX(-50%)}
+.nav-links a{display:block;padding:8px 12px;border-radius:var(--r-tile);font-size:15px;font-weight:500;color:var(--mute);
+  transition:color 200ms var(--ease),background-color 200ms var(--ease)}
+.nav-links a[aria-current]{color:var(--bone)}
+@media (hover:hover) and (pointer:fine){.nav-links a:hover{color:var(--bone);background:rgba(238,232,223,.07)}}
+.nav-end{display:flex;align-items:center;gap:8px;margin-left:auto}
+.nav .btn{height:44px}
+
+.lang{position:relative}
+.lang-btn{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 12px;border-radius:var(--r-tile);font-size:14px;font-weight:600;
+  transition:background-color 200ms var(--ease)}
+.lang-btn .ico{font-size:12px;transition:transform 260ms var(--ease)}
+.lang-btn[aria-expanded="true"] .ico{transform:rotate(180deg)}
+@media (hover:hover) and (pointer:fine){.lang-btn:hover{background:rgba(238,232,223,.07)}}
+.lang-list{position:absolute;top:calc(100% + 8px);right:0;min-width:168px;margin:0;padding:6px;list-style:none;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);
+  opacity:0;transform:translateY(-6px) scale(.98);transform-origin:top right;pointer-events:none;
+  transition:opacity 180ms var(--ease),transform 220ms var(--ease)}
+.lang.is-open .lang-list{opacity:1;transform:none;pointer-events:auto}
+.lang-list button{display:flex;justify-content:space-between;width:100%;padding:10px 12px;border-radius:var(--r-tile);font-size:14px;color:var(--mute);text-align:left}
+.lang-list button[aria-checked="true"]{color:var(--bone)}
+.lang-list button[aria-checked="true"]::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc);align-self:center}
+@media (hover:hover) and (pointer:fine){.lang-list button:hover{background:rgba(238,232,223,.07);color:var(--bone)}}
+
+.menu-btn{display:none;height:44px;padding:0 14px;border-radius:var(--r-tile);font-size:15px;font-weight:600;border:1px solid rgba(238,232,223,.3)}
+
+/* mobile sheet */
+.sheet{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column;
+  padding:calc(var(--gap) + 64px + 24px) 20px calc(20px + env(safe-area-inset-bottom));
+  opacity:0;visibility:hidden;transition:opacity 260ms var(--ease),visibility 0s linear 260ms}
+.sheet.is-open{opacity:1;visibility:visible;transition:opacity 260ms var(--ease)}
+.sheet-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.sheet-list li{border-bottom:1px solid var(--line);opacity:0;transform:translateY(10px);
+  transition:opacity 420ms var(--ease),transform 520ms var(--ease);transition-delay:calc(var(--i)*45ms + 60ms)}
+.sheet.is-open .sheet-list li{opacity:1;transform:none}
+.sheet-list a{display:flex;align-items:center;justify-content:space-between;height:62px;font-size:24px;font-weight:500;letter-spacing:-.02em}
+.sheet-list a .ico{font-size:18px;color:var(--faint)}
+.sheet-foot{margin-top:auto;display:grid;gap:12px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border:1px solid var(--line);border-radius:var(--r-tile)}
+.seg button{height:40px;border-radius:4px;font-size:14px;font-weight:600;color:var(--mute)}
+.seg button[aria-checked="true"]{background:var(--bone);color:var(--bg)}
+.sheet .btn{width:100%;height:54px}
+.nav.is-sheet{background:var(--bg);border-color:transparent}
+
+/* ============ Hero ============ */
+.hero{padding:var(--gap)}
+.hero-card{position:relative;height:calc(100vh - var(--gap)*2);height:calc(100svh - var(--gap)*2);min-height:620px;max-height:1100px;
+  border-radius:var(--r-card);overflow:hidden;background:#140b07;display:flex;flex-direction:column;justify-content:flex-end}
+.hero-media{position:absolute;inset:0;z-index:0}
+.hero-media video,.hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hero-media video{opacity:0;transition:opacity 900ms var(--ease)}
+.hero-media video.is-on{opacity:1}
+.hero-card::before,.hero-card::after{content:"";position:absolute;left:0;right:0;z-index:1;pointer-events:none}
+.hero-card::before{top:0;height:220px;background:linear-gradient(rgba(10,8,7,.55),rgba(10,8,7,0))}
+.hero-card::after{bottom:0;height:72%;background:linear-gradient(rgba(10,8,7,0),rgba(10,8,7,.5) 45%,rgba(10,8,7,.86))}
+.hero-top{position:absolute;z-index:2;top:calc(64px + 40px);left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;gap:24px}
+.hero-top p{font-size:14px;line-height:1.45;color:var(--mute);max-width:24ch}
+.hero-top p:last-child{text-align:right;max-width:none;white-space:nowrap}
+.hero-body{position:relative;z-index:2;padding:0 var(--pad) var(--pad)}
+.hero-title{font-weight:800;font-size:clamp(64px,14.2vw,236px);line-height:.84;letter-spacing:-.055em;margin-left:-.04em}
+.hero-title .thin{font-weight:300;letter-spacing:-.06em}
+.hero-row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:end;margin-top:clamp(24px,3vw,40px)}
+.hero-lede{grid-column:1 / span 4;font-size:17px;line-height:1.5;color:rgba(238,232,223,.82);max-width:34ch}
+.hero-cta{grid-column:7 / -1;display:flex;justify-content:flex-end;gap:8px}
+.hero-meta{display:flex;justify-content:space-between;gap:24px;margin-top:clamp(28px,3vw,40px);padding-top:16px;border-top:1px solid rgba(238,232,223,.16);font-size:13px;color:var(--mute)}
+.hero-meta span:nth-child(2){text-align:center}
+.hero-meta span:last-child{text-align:right}
+
+/* ============ Transformations ============ */
+.sec{padding:0 var(--gap)}
+.card{background:var(--card);border-radius:var(--r-card);padding:var(--sec) var(--pad)}
+.tf-head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:end;margin-bottom:var(--head)}
+.tf-title{grid-column:1 / span 8;font-weight:800;font-size:clamp(52px,9vw,150px);line-height:.88;letter-spacing:-.05em}
+.tf-title .was{color:rgba(238,232,223,.28);font-weight:300;letter-spacing:-.055em}
+.tf-side{grid-column:9 / -1;display:grid;gap:20px;justify-items:start}
+.tf-side p{color:var(--mute);max-width:36ch}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 14px;border-radius:var(--r-tile);border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--mute);
+  transition:color 200ms var(--ease),border-color 200ms var(--ease),background-color 200ms var(--ease),transform 160ms var(--ease)}
+.tab:active{transform:scale(.97)}
+.tab small{font-size:12px;font-weight:500;color:var(--faint)}
+.tab[aria-selected="true"]{background:var(--bone);border-color:var(--bone);color:var(--bg)}
+.tab[aria-selected="true"] small{color:rgba(15,14,13,.5)}
+@media (hover:hover) and (pointer:fine){.tab:not([aria-selected="true"]):hover{color:var(--bone);border-color:rgba(238,232,223,.32)}}
+
+.tf-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);row-gap:var(--gap)}
+.tf-info{grid-column:1 / span 4;display:flex;flex-direction:column;padding-right:clamp(0px,2vw,32px)}
+.tf-num{font-weight:300;font-size:clamp(56px,6vw,96px);line-height:.9;letter-spacing:-.05em;color:var(--acc)}
+.tf-name{margin-top:20px;font-size:clamp(26px,2.4vw,36px);font-weight:600;line-height:1.1;letter-spacing:-.03em}
+.tf-sector{margin-top:6px;color:var(--mute)}
+.tf-list{list-style:none;margin:auto 0 0;padding:32px 0 0}
+.tf-list li{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line);font-size:15px}
+.tf-list li:last-child{border-bottom:1px solid var(--line)}
+.tf-list span{color:var(--faint)}
+.tf-swap{transition:opacity 260ms var(--ease),transform 360ms var(--ease)}
+.tf-swap.is-out{opacity:0;transform:translateY(8px)}
+
+.ba{grid-column:5 / -1;position:relative;aspect-ratio:3/2;border-radius:var(--r-card);overflow:hidden;background:#E9E5DE;
+  touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize;--pos:50%}
+.ba-layer{position:absolute;inset:0}
+.ba-layer img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity 420ms var(--ease)}
+.ba-layer img.is-hidden{opacity:0}
+.ba-after{clip-path:inset(0 0 0 var(--pos))}
+.ba-tag{position:absolute;z-index:3;top:16px;height:30px;display:inline-flex;align-items:center;padding:0 10px;border-radius:var(--r-tile);font-size:13px;font-weight:600;
+  background:rgba(15,14,13,.78);color:var(--bone);pointer-events:none}
+.ba-tag--b{left:16px}
+.ba-tag--a{right:16px;background:var(--acc);color:#fff}
+.ba-line{position:absolute;z-index:2;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:var(--bone);pointer-events:none}
+.ba-knob{position:absolute;z-index:4;top:50%;left:var(--pos);width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:var(--r-tile);
+  background:var(--bone);color:var(--bg);display:grid;place-items:center;cursor:grab;
+  box-shadow:0 6px 24px rgba(0,0,0,.25);transition:transform 160ms var(--ease)}
+.ba-knob .ico{font-size:22px}
+.ba.is-drag .ba-knob{transform:scale(.94);cursor:grabbing}
+.ba-hint{position:absolute;z-index:3;left:50%;bottom:16px;transform:translateX(-50%);height:30px;display:inline-flex;align-items:center;gap:8px;padding:0 12px;border-radius:var(--r-tile);
+  background:rgba(15,14,13,.78);font-size:13px;font-weight:500;pointer-events:none;transition:opacity 300ms var(--ease)}
+.ba.was-used .ba-hint{opacity:0}
+
+.stack{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap)}
+.h2{font-weight:800;font-size:clamp(44px,6.4vw,104px);line-height:.9;letter-spacing:-.05em}
+.h2 .thin{font-weight:300;letter-spacing:-.055em}
+.h2 .acc{color:var(--acc)}
+.lede{color:var(--mute);max-width:40ch}
+
+/* ============ Facts ============ */
+.facts-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:end}
+.facts-label{grid-column:1 / span 3;align-self:start;display:grid;gap:6px}
+.facts-label .eyebrow{color:var(--faint)}
+.odo{grid-column:4 / span 5;font-weight:800;font-size:clamp(96px,13vw,212px);line-height:.8;letter-spacing:-.06em;display:grid;justify-items:start}
+.odo .ln{padding-bottom:.04em}
+.odo .ghost{color:transparent;-webkit-text-stroke:1.5px rgba(238,232,223,.22)}
+.odo .ghost2{color:transparent;-webkit-text-stroke:1.5px rgba(238,232,223,.42)}
+.odo .hot{color:var(--acc)}
+.facts-side{grid-column:9 / -1;display:grid;gap:14px;padding-bottom:10px}
+.facts-side strong{font-size:clamp(22px,2vw,28px);font-weight:600;letter-spacing:-.025em;line-height:1.15;color:var(--bone)}
+.facts-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);margin-top:clamp(48px,6vw,88px)}
+.fact{border-top:1px solid var(--line);padding-top:18px;display:grid;gap:6px}
+.fact b{font-size:clamp(34px,3.4vw,52px);font-weight:300;letter-spacing:-.045em;line-height:1}
+.fact span{color:var(--mute);font-size:15px}
+
+/* ============ Manifesto (photo inside word) ============ */
+.mani{padding:var(--sec) var(--pad);text-align:center}
+.mani-word{display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.6vw,28px);font-weight:800;font-size:clamp(64px,13.4vw,232px);line-height:.8;letter-spacing:-.06em}
+.mani-word .thin{font-weight:300}
+.mani-photo{flex:none;width:clamp(120px,15vw,250px);aspect-ratio:2/3;border-radius:var(--r-card);overflow:hidden;position:relative;background:#2a160e}
+.mani-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mani p{margin:clamp(32px,4vw,56px) auto 0;max-width:46ch;font-size:clamp(18px,1.6vw,22px);line-height:1.45;color:rgba(238,232,223,.8)}
+.mani p em{font-style:normal;color:var(--acc)}
+
+/* ============ Services ============ */
+.svc-head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:end;margin-bottom:var(--head)}
+.svc-head .h2{grid-column:1 / span 7}
+.svc-head .lede{grid-column:9 / -1}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.tile{position:relative;background:#22201D;border-radius:var(--r-card);padding:clamp(24px,2.4vw,36px);display:flex;flex-direction:column;min-height:clamp(380px,32vw,470px);
+  transition:transform 420ms var(--ease),background-color 300ms var(--ease)}
+.tile-top{display:flex;justify-content:space-between;align-items:flex-start}
+.tile-ico{width:56px;height:56px;border-radius:var(--r-tile);background:rgba(226,88,43,.12);color:var(--acc);display:grid;place-items:center}
+.tile-ico .ico{font-size:30px;stroke-width:5}
+.tile-n{font-size:14px;color:var(--faint);font-weight:500}
+.tile h3{margin-top:auto;font-size:clamp(26px,2.3vw,34px);font-weight:600;letter-spacing:-.03em;line-height:1.08}
+.tile p{margin-top:10px;color:var(--mute);font-size:15px}
+.tile ul{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.tile li{font-size:13px;font-weight:500;padding:6px 10px;border-radius:var(--r-tile);border:1px solid var(--line);color:rgba(238,232,223,.75)}
+@media (hover:hover) and (pointer:fine){
+  .tile:hover{transform:translateY(-4px);background:#262320}
+}
+
+/* ============ Marquee ============ */
+.marq{overflow:hidden;padding:clamp(40px,5vw,72px) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:var(--sec) var(--gap) 0;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marq-track{display:flex;width:max-content;animation:marq 38s linear infinite}
+.marq:hover .marq-track{animation-play-state:paused}
+.marq-set{display:flex;align-items:center}
+.marq-set span{font-weight:800;font-size:clamp(48px,7vw,120px);letter-spacing:-.05em;line-height:1;padding:0 clamp(20px,2.4vw,40px);color:rgba(238,232,223,.9)}
+.marq-set span:nth-child(4n+3){font-weight:300;color:rgba(238,232,223,.55)}
+.marq-set i{width:clamp(10px,1vw,16px);height:clamp(10px,1vw,16px);border-radius:50%;background:var(--acc);flex:none}
+@keyframes marq{to{transform:translateX(-50%)}}
+.marq-cap{display:flex;justify-content:space-between;padding:16px calc(var(--gap) + var(--pad)) 0;font-size:13px;color:var(--faint)}
+
+/* ============ Process ============ */
+.proc{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);padding:var(--sec) var(--gap) 0}
+.proc-side{grid-column:1 / span 5;padding:0 var(--pad)}
+.proc-sticky{position:sticky;top:120px;display:grid;gap:24px;justify-items:start}
+.proc-cards{grid-column:6 / -1;display:grid;gap:var(--gap)}
+.pcard{position:sticky;top:calc(96px + var(--i)*18px);border-radius:var(--r-card);background:var(--card);padding:clamp(22px,2.4vw,36px);
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,2.4vw,36px);min-height:clamp(340px,30vw,420px);
+  box-shadow:0 -14px 40px rgba(0,0,0,.25)}
+.pcard--clay{background:var(--clay);color:#1b1512}
+.pcard--warm{background:var(--warm)}
+.pcard-txt{display:flex;flex-direction:column}
+.pcard-wk{font-size:13px;font-weight:600;letter-spacing:.02em;opacity:.6}
+.pcard h3{margin-top:auto;font-weight:800;font-size:clamp(36px,3.8vw,64px);letter-spacing:-.05em;line-height:.92;hyphens:auto;overflow-wrap:break-word}
+.pcard p{margin-top:14px;font-size:15px;opacity:.75;max-width:30ch}
+.pcard-ph{position:relative;border-radius:var(--r-tile);overflow:hidden;background:rgba(0,0,0,.12)}
+.pcard-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* ============ Brief builder ============ */
+.brief{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);row-gap:32px}
+.brief-form{grid-column:1 / span 6;display:grid;gap:30px;align-content:start}
+.brief-form .h2{margin-bottom:6px}
+.grp{display:grid;gap:12px;border:0;margin:0;padding:0;min-width:0}
+.grp legend{padding:0;margin-bottom:12px;font-size:14px;font-weight:600;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 14px;border-radius:var(--r-tile);border:1px solid var(--line);font-size:15px;font-weight:500;color:rgba(238,232,223,.82);
+  transition:background-color 200ms var(--ease),border-color 200ms var(--ease),color 200ms var(--ease),transform 160ms var(--ease)}
+.chip:active{transform:scale(.97)}
+.chip .ico{font-size:12px;transition:transform 260ms var(--ease)}
+.chip[aria-pressed="true"]{background:var(--bone);color:var(--bg);border-color:var(--bone)}
+.chip[aria-pressed="true"] .ico{transform:rotate(45deg)}
+@media (hover:hover) and (pointer:fine){.chip:not([aria-pressed="true"]):hover{border-color:rgba(238,232,223,.35);color:var(--bone)}}
+.brief-out{border-top:1px solid var(--line);padding-top:22px;display:grid;gap:18px;justify-items:start}
+.brief-out p{font-size:clamp(18px,1.6vw,22px);line-height:1.4;letter-spacing:-.01em;color:var(--bone);max-width:38ch;min-height:2.8em}
+.brief-out p b{font-weight:600;color:var(--acc)}
+.brief-vis{grid-column:8 / -1;position:relative;aspect-ratio:4/5;border-radius:var(--r-card);overflow:hidden;background:#24201C;align-self:start;position:sticky;top:96px}
+.brief-vis img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity 600ms var(--ease),transform 1200ms var(--ease)}
+.brief-vis img.is-on{opacity:1;transform:none}
+.brief-cap{position:absolute;z-index:2;left:14px;bottom:14px;height:32px;display:inline-flex;align-items:center;padding:0 12px;border-radius:var(--r-tile);background:rgba(15,14,13,.8);font-size:13px;font-weight:600}
+
+/* ============ Work carousel ============ */
+.work-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:var(--head)}
+.arrows{display:flex;gap:6px}
+.arw{width:48px;height:48px;border-radius:var(--r-tile);border:1px solid var(--line);display:grid;place-items:center;
+  transition:border-color 200ms var(--ease),background-color 200ms var(--ease),transform 160ms var(--ease),opacity 200ms var(--ease)}
+.arw:active{transform:scale(.97)}
+.arw .ico{font-size:18px}
+.arw[disabled]{opacity:.3;cursor:default}
+.arw--prev .ico{transform:rotate(180deg)}
+@media (hover:hover) and (pointer:fine){.arw:not([disabled]):hover{border-color:var(--bone);background:rgba(238,232,223,.06)}}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(280px,34vw,520px);gap:clamp(14px,1.6vw,24px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
+  margin:0 calc(var(--pad) * -1);padding:0 var(--pad);scroll-padding:0 var(--pad);overscroll-behavior-x:contain}
+.rail::-webkit-scrollbar{display:none}
+.wcard{scroll-snap-align:start;display:grid;gap:14px;align-content:start}
+.wcard-ph{position:relative;aspect-ratio:3/2;border-radius:var(--r-card);overflow:hidden;background:#E9E5DE}
+.wcard-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 900ms var(--ease)}
+.wcard-meta{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.wcard h3{font-size:22px;font-weight:600;letter-spacing:-.025em}
+.wcard small{font-size:14px;color:var(--faint)}
+.wcard--next .wcard-ph{background:var(--acc);display:flex;align-items:flex-end;justify-content:space-between;padding:clamp(20px,2vw,28px);color:#1b0f0a}
+.wcard--next .wcard-ph b{font-weight:800;font-size:clamp(40px,3.6vw,60px);line-height:.88;letter-spacing:-.05em}
+.wcard--next .wcard-ph .ico{font-size:40px;transition:transform 400ms var(--ease)}
+@media (hover:hover) and (pointer:fine){
+  .wcard:hover .wcard-ph img{transform:scale(1.035)}
+  .wcard--next:hover .ico{transform:translate(4px,-4px)}
+}
+
+/* ============ Journal ============ */
+.jr-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:var(--head)}
+.jr-head .lede{max-width:32ch;text-align:right}
+.jr{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.jr a{display:grid;grid-template-columns:140px minmax(0,1fr) 180px 48px;gap:var(--gap);align-items:center;padding:26px 0;border-bottom:1px solid var(--line);
+  transition:padding 300ms var(--ease),color 200ms var(--ease)}
+.jr time,.jr .cat{font-size:14px;color:var(--faint)}
+.jr h3{font-size:clamp(20px,2vw,30px);font-weight:500;letter-spacing:-.025em;line-height:1.2}
+.jr .ico{font-size:22px;justify-self:end;color:var(--faint);transition:transform 300ms var(--ease),color 200ms var(--ease)}
+@media (hover:hover) and (pointer:fine){
+  .jr a:hover{padding-left:14px;padding-right:6px}
+  .jr a:hover .ico{color:var(--acc);transform:translate(3px,-3px)}
+}
+
+/* ============ CTA + footer ============ */
+.cta{background:var(--acc);color:#1b0f0a;border-radius:var(--r-card);padding:clamp(40px,5vw,72px) var(--pad) var(--pad);overflow:hidden;position:relative}
+.cta-top{display:flex;justify-content:space-between;gap:24px;font-size:14px;font-weight:500;opacity:.7}
+.cta-title{margin-top:clamp(40px,7vw,120px);font-weight:800;font-size:clamp(68px,14.6vw,250px);line-height:.82;letter-spacing:-.06em}
+.cta-title .thin{font-weight:300}
+.cta-row{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-top:clamp(32px,4vw,56px)}
+.cta-mail{font-size:clamp(22px,2.4vw,36px);font-weight:600;letter-spacing:-.03em;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size 500ms var(--ease)}
+@media (hover:hover) and (pointer:fine){.cta-mail:hover{background-size:100% 2px}}
+.btn--ink{background:#1b0f0a;color:var(--bone)}
+@media (hover:hover) and (pointer:fine){.btn--ink:hover{background:#000}.btn--ink:hover .ico-plus{transform:rotate(90deg)}}
+
+.foot{padding:clamp(48px,5vw,80px) calc(var(--gap) + var(--pad)) 28px}
+.foot-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);row-gap:40px}
+.foot-brand{grid-column:1 / span 4;display:grid;gap:16px;align-content:start}
+.foot-brand p{color:var(--mute);max-width:30ch}
+.foot-col{grid-column:span 2;display:grid;gap:10px;align-content:start}
+.foot-col h4{margin:0 0 6px;font-size:13px;font-weight:600;color:var(--faint)}
+.foot-col a,.foot-col span{font-size:15px;color:rgba(238,232,223,.82);width:fit-content;transition:color 200ms var(--ease)}
+@media (hover:hover) and (pointer:fine){.foot-col a:hover{color:var(--acc)}}
+.foot-col:last-child{grid-column:11 / -1}
+.foot-legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;margin-top:clamp(48px,5vw,80px);padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--faint)}
+.foot-legal nav{display:flex;flex-wrap:wrap;gap:6px 20px}
+.foot-legal a,.foot-legal button{font-size:13px;color:var(--faint);transition:color 200ms var(--ease)}
+@media (hover:hover) and (pointer:fine){.foot-legal a:hover,.foot-legal button:hover{color:var(--bone)}}
+
+/* cookie panel */
+.cookie{position:fixed;z-index:80;right:var(--gap);bottom:var(--gap);width:min(380px,calc(100% - var(--gap)*2));background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:22px;
+  display:grid;gap:14px;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity 260ms var(--ease),transform 360ms var(--ease)}
+.cookie.is-open{opacity:1;transform:none;pointer-events:auto}
+.cookie h4{margin:0;font-size:17px;font-weight:600}
+.cookie p{font-size:14px;color:var(--mute)}
+.tgl{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;padding:10px 0;border-top:1px solid var(--line)}
+.tgl button{width:44px;height:26px;border-radius:6px;background:rgba(238,232,223,.18);position:relative;transition:background-color 200ms var(--ease)}
+.tgl button::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:4px;background:var(--bone);transition:transform 260ms var(--ease)}
+.tgl button[aria-checked="true"]{background:var(--acc)}
+.tgl button[aria-checked="true"]::after{transform:translateX(18px)}
+.tgl button[disabled]{opacity:.6;cursor:default}
+.cookie .btn{height:44px}
+
+.end{height:var(--gap)}
+/* Cyrillic (Onest) sits taller: give big headings more air */
+html:lang(uk) .hero-title,html:lang(uk) .h2,html:lang(uk) .tf-title,html:lang(uk) .cta-title,html:lang(uk) .pcard h3{line-height:.98;letter-spacing:-.04em}
+html:lang(uk) .ln{padding-top:.04em}
+
+/* ============ Dialogs ============ */
+.dlg{border:0;padding:0;margin:auto;width:min(820px,calc(100% - 24px));max-width:none;max-height:calc(100vh - 24px);max-height:calc(100svh - 24px);
+  background:var(--card);color:var(--bone);border-radius:var(--r-card);overflow:hidden;
+  opacity:0;transform:translateY(18px) scale(.985);
+  transition:opacity 260ms var(--ease),transform 460ms var(--ease),overlay 460ms allow-discrete,display 460ms allow-discrete}
+.dlg[open]{opacity:1;transform:none}
+@starting-style{.dlg[open]{opacity:0;transform:translateY(18px) scale(.985)}}
+.dlg::backdrop{background:rgba(8,7,6,.72);opacity:0;transition:opacity 300ms var(--ease),overlay 460ms allow-discrete,display 460ms allow-discrete}
+.dlg[open]::backdrop{opacity:1}
+@starting-style{.dlg[open]::backdrop{opacity:0}}
+.dlg-in{max-height:inherit;overflow:auto;overscroll-behavior:contain;padding:clamp(22px,3vw,40px)}
+.dlg-x{position:sticky;top:0;float:right;z-index:3;width:44px;height:44px;margin:-8px -8px 0 16px;border-radius:var(--r-tile);background:rgba(15,14,13,.82);border:1px solid var(--line);display:grid;place-items:center;
+  transition:background-color 200ms var(--ease),transform 160ms var(--ease)}
+.dlg-x:active{transform:scale(.95)}
+.dlg-x .ico{font-size:18px;transform:rotate(45deg)}
+@media (hover:hover) and (pointer:fine){.dlg-x:hover{background:var(--bone);color:var(--bg)}}
+.dlg-ph{clear:both;position:relative;aspect-ratio:3/2;border-radius:var(--r-tile);overflow:hidden;background:#E9E5DE;margin-bottom:28px}
+.dlg-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dlg-eyebrow{font-size:13px;font-weight:500;color:var(--faint);margin-bottom:10px}
+.dlg h3{font-size:clamp(30px,3.4vw,48px);font-weight:700;letter-spacing:-.04em;line-height:1.02;max-width:20ch}
+.dlg-sub{margin-top:8px;color:var(--mute)}
+.dlg-body{margin-top:24px;display:grid;gap:14px;font-size:17px;line-height:1.6;color:rgba(238,232,223,.84);max-width:62ch}
+.dlg-body h4{margin:12px 0 0;font-size:15px;font-weight:600;color:var(--bone)}
+.dlg .tf-list{margin-top:24px;padding:0}
+.dlg-foot{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px}
+html.is-locked{overflow:hidden}
+.scroll-btn{font:inherit;font-size:13px;color:var(--mute);transition:color 200ms var(--ease)}
+@media (hover:hover) and (pointer:fine){.scroll-btn:hover{color:var(--bone)}}
+.saved{color:var(--acc);font-size:13px;font-weight:600;opacity:0;transition:opacity 200ms var(--ease)}
+.saved.is-on{opacity:1}
+
+/* ============ Motion: reveal ============ */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity 620ms var(--ease),transform 620ms var(--ease);transition-delay:calc(var(--d,0)*70ms)}
+.js .rv.in{opacity:1;transform:none}
+/* headline lines rise from under a mask */
+.ln{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.ln-in{display:block}
+.js .split .ln-in{transform:translateY(105%);transition:transform 900ms var(--ease);transition-delay:calc(var(--l,0)*90ms + var(--base,0ms))}
+.js .split.in .ln-in{transform:none}
+/* hero entrance */
+.js .hero-in{opacity:0;transform:translateY(14px);transition:opacity 700ms var(--ease),transform 700ms var(--ease);transition-delay:calc(var(--d,0)*80ms + 420ms)}
+.js .is-ready .hero-in{opacity:1;transform:none}
+.js .nav{opacity:0;transform:translateY(-8px);transition:opacity 600ms var(--ease) 200ms,transform 600ms var(--ease) 200ms,background-color 360ms var(--ease),border-color 360ms var(--ease)}
+.js .is-ready .nav{opacity:1;transform:none}
+.js .hero-media{transform:scale(1.06);transition:transform 1800ms var(--ease)}
+.js .is-ready .hero-media{transform:none}
+
+/* scroll-linked parallax (no scroll listeners) */
+@supports (animation-timeline:scroll()){
+  @media (prefers-reduced-motion:no-preference){
+    .hero-media video,.hero-media img{animation:heroDrift linear both;animation-timeline:scroll(root);animation-range:0 900px}
+    .hero-body{animation:heroLift linear both;animation-timeline:scroll(root);animation-range:0 700px}
+    .ba{animation:baIn linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
+    .mani-photo img{animation:maniZoom linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+    .pcard-ph img{animation:phDrift linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+  }
+  @keyframes heroDrift{to{transform:scale(1.14) translateY(4%)}}
+  @keyframes heroLift{to{transform:translateY(-90px);opacity:.25}}
+  @keyframes baIn{from{transform:scale(.94)}to{transform:none}}
+  @keyframes maniZoom{from{transform:scale(1.25)}to{transform:scale(1)}}
+  @keyframes phDrift{from{transform:scale(1.12) translateY(-3%)}to{transform:scale(1.12) translateY(3%)}}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:1ms!important;transition-delay:0ms!important;animation:none!important}
+  .js .rv,.js .hero-in,.js .nav{opacity:1;transform:none}
+  .js .split .ln-in,.js .hero-media{transform:none}
+}
+
+/* ============ Tablet ============ */
+@media (max-width:1100px){
+  .nav-links a{padding:8px 9px;font-size:14px}
+  .hero-lede{grid-column:1 / span 6}
+  .tf-head{row-gap:28px}
+  .tf-title{grid-column:1 / -1}
+  .tf-side{grid-column:1 / span 8}
+  .tf-info{grid-column:1 / -1;order:2;padding-right:0}
+  .ba{grid-column:1 / -1;order:1}
+  .tf-info{display:grid;grid-template-columns:auto 1fr;column-gap:24px;align-items:end;padding-top:12px}
+  .tf-num{grid-row:1 / span 2}
+  .tf-name{margin-top:0}
+  .tf-list{grid-column:1 / -1;margin-top:0;padding-top:28px;display:grid;grid-template-columns:repeat(3,1fr);column-gap:var(--gap)}
+  .tf-list li{grid-template-columns:1fr;gap:4px}
+  .tf-list li:last-child{border-bottom:0}
+}
+@media (max-width:900px){
+  .nav-links,.nav-end .lang,.nav-end .btn{display:none}
+  .menu-btn{display:inline-flex;align-items:center}
+  .hero-row{grid-template-columns:1fr;row-gap:24px}
+  .hero-lede,.hero-cta{grid-column:1 / -1}
+  .hero-cta{justify-content:flex-start}
+}
+
+/* ============ Phone ============ */
+@media (max-width:600px){
+  :root{--gap:8px}
+  body{font-size:15px}
+  .nav{height:58px;padding:0 8px 0 16px}
+  .sheet{padding-top:calc(var(--gap) + 58px + 20px)}
+  .hero-card{min-height:600px}
+  .hero-top{top:calc(58px + 28px)}
+  .hero-top p{font-size:13px;max-width:22ch}
+  .hero-top p:last-child{display:none}
+  .hero-title{font-size:clamp(60px,21.5vw,96px);line-height:.86}
+  .hero-lede{font-size:16px}
+  .hero-cta{display:grid;grid-template-columns:1fr;width:100%}
+  .hero-cta .btn{height:52px}
+  .hero-meta span:nth-child(2){display:none}
+  .card{padding:64px 20px 20px}
+  .tf-title{font-size:clamp(50px,16vw,72px)}
+  .tf-side{grid-column:1 / -1}
+  .tabs{width:100%;display:grid;grid-template-columns:1fr 1fr}
+  .tab{justify-content:space-between}
+  .ba{margin:0 -8px;border-radius:var(--r-tile)}
+  .ba-knob{width:44px;height:44px;margin:-22px 0 0 -22px}
+  .ba-tag{top:10px;height:26px;font-size:12px}
+  .ba-tag--b{left:10px}.ba-tag--a{right:10px}
+  .ba-hint{display:none}
+  .tf-info{grid-template-columns:1fr;row-gap:0}
+  .tf-num{grid-row:auto;font-size:56px}
+  .tf-name{margin-top:14px}
+  .tf-list{grid-template-columns:1fr;padding-top:24px}
+  .tf-list li{grid-template-columns:88px 1fr;gap:12px}
+  .tf-list li:last-child{border-bottom:1px solid var(--line)}
+}
+
+/* ============ New sections: tablet ============ */
+@media (max-width:1100px){
+  .facts-label{grid-column:1 / -1;margin-bottom:28px}
+  .odo{grid-column:1 / span 7}
+  .facts-side{grid-column:8 / -1}
+  .svc-head .h2{grid-column:1 / -1}
+  .svc-head .lede{grid-column:1 / span 8;margin-top:20px}
+  .tiles{grid-template-columns:1fr 1fr}
+  .tile:last-child{grid-column:1 / -1;min-height:300px}
+  .proc-side{grid-column:1 / -1;margin-bottom:var(--head)}
+  .proc-sticky{position:static}
+  .proc-cards{grid-column:1 / -1}
+  .brief-form{grid-column:1 / span 7}
+  .brief-vis{grid-column:8 / -1;aspect-ratio:3/4}
+  .jr a{grid-template-columns:110px minmax(0,1fr) 40px}
+  .jr .cat{display:none}
+  .foot-brand{grid-column:1 / -1}
+  .foot-col,.foot-col:last-child{grid-column:span 4}
+}
+@media (max-width:760px){
+  .brief-form,.brief-vis{grid-column:1 / -1}
+  .brief-vis{position:relative;top:auto;aspect-ratio:4/3;order:-1}
+  .pcard{grid-template-columns:1fr;min-height:0;top:calc(76px + var(--i)*12px)}
+  .pcard-ph{aspect-ratio:3/2}
+  .pcard h3{margin-top:28px}
+}
+@media (max-width:600px){
+  .odo{grid-column:1 / -1;font-size:clamp(96px,32vw,140px)}
+  .facts-side{grid-column:1 / -1;margin-top:28px}
+  .facts-row{grid-template-columns:1fr;gap:0;margin-top:40px}
+  .fact{grid-template-columns:minmax(96px,max-content) 1fr;column-gap:16px;align-items:baseline;padding:16px 0}
+  .fact b{font-size:34px}
+  .mani{padding-left:8px;padding-right:8px}
+  .mani-word{flex-direction:column;gap:14px;font-size:clamp(72px,25vw,110px)}
+  .mani-photo{width:46vw;order:0}
+  .mani p{padding:0 12px}
+  .tiles{grid-template-columns:1fr}
+  .tile,.tile:last-child{min-height:320px;grid-column:auto}
+  .marq-cap{padding-left:20px;padding-right:20px}
+  .proc-side{padding:0 20px}
+  .pcard{position:relative;top:auto;box-shadow:none}
+  .rail{grid-auto-columns:82%;margin:0 -20px;padding:0 20px;scroll-padding:0 20px}
+  .work-head .arrows{display:none}
+  .jr a{grid-template-columns:1fr 32px;row-gap:6px;padding:20px 0}
+  .jr time{grid-column:1 / -1;grid-row:1}
+  .jr .ico{grid-row:2;grid-column:2}
+  .jr-head{flex-direction:column;align-items:flex-start}
+  .jr-head .lede{text-align:left}
+  .cta{padding:40px 20px 20px}
+  .cta-top span:last-child{display:none}
+  .cta-row .btn{width:100%;height:54px}
+  .foot{padding-left:20px;padding-right:20px}
+  .foot-col,.foot-col:last-child{grid-column:span 6}
+  .foot-legal{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-plus" viewBox="0 0 96 96"><path d="M48 18v60M18 48h60"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 96 96"><path d="M18 48h58M52 24l24 24-24 24"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 96 96"><path d="M22 36l26 26 26-26"/></symbol>
+  <symbol id="i-drag" viewBox="0 0 96 96"><path d="M36 26L14 48l22 22M60 26l22 22-22 22"/></symbol>
+  <symbol id="i-ne" viewBox="0 0 96 96"><path d="M28 68l40-40M34 28h34v34"/></symbol>
+  <symbol id="i-strategy" viewBox="0 0 96 96"><circle cx="48" cy="48" r="30"/><path d="M60 36l-8 16-16 8 8-16z"/></symbol>
+  <symbol id="i-identity" viewBox="0 0 96 96"><rect x="18" y="18" width="26" height="26" rx="4"/><circle cx="65" cy="31" r="13"/><path d="M18 78l13-22 13 22zM52 52h26v26H52z"/></symbol>
+  <symbol id="i-rollout" viewBox="0 0 96 96"><path d="M18 70h60M26 70V44M42 70V32M58 70V50M74 70V22"/></symbol>
+</svg>
+
+<div id="page">
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="MOULT">MOULT<i aria-hidden="true"></i></a>
+  <ul class="nav-links">
+    <li><a href="#work" data-i18n="nav.work">Work</a></li>
+    <li><a href="#services" data-i18n="nav.services">Services</a></li>
+    <li><a href="#process" data-i18n="nav.process">Process</a></li>
+    <li><a href="#studio" data-i18n="nav.studio">Studio</a></li>
+    <li><a href="#journal" data-i18n="nav.journal">Journal</a></li>
+  </ul>
+  <div class="nav-end">
+    <div class="lang" id="lang">
+      <button class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lang-list">
+        <span data-lang-label>EN</span><svg class="ico"><use href="#i-chev"/></svg><span class="sr" data-i18n="a11y.lang">Change language</span>
+      </button>
+      <ul class="lang-list" id="lang-list" role="menu">
+        <li><button type="button" role="menuitemradio" aria-checked="true" data-lang="en">English</button></li>
+        <li><button type="button" role="menuitemradio" aria-checked="false" data-lang="de">Deutsch</button></li>
+        <li><button type="button" role="menuitemradio" aria-checked="false" data-lang="uk">Українська</button></li>
+      </ul>
+    </div>
+    <a class="btn btn--acc" href="#brief"><span data-i18n="cta.start">Start a rebrand</span><svg class="ico ico-plus"><use href="#i-plus"/></svg></a>
+    <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="sheet" data-i18n="nav.menu">Menu</button>
+  </div>
+</header>
+
+<div class="sheet" id="sheet" aria-hidden="true">
+  <ul class="sheet-list">
+    <li style="--i:0"><a href="#work"><span data-i18n="nav.work">Work</span><svg class="ico"><use href="#i-ne"/></svg></a></li>
+    <li style="--i:1"><a href="#services"><span data-i18n="nav.services">Services</span><svg class="ico"><use href="#i-ne"/></svg></a></li>
+    <li style="--i:2"><a href="#process"><span data-i18n="nav.process">Process</span><svg class="ico"><use href="#i-ne"/></svg></a></li>
+    <li style="--i:3"><a href="#studio"><span data-i18n="nav.studio">Studio</span><svg class="ico"><use href="#i-ne"/></svg></a></li>
+    <li style="--i:4"><a href="#journal"><span data-i18n="nav.journal">Journal</span><svg class="ico"><use href="#i-ne"/></svg></a></li>
+  </ul>
+  <div class="sheet-foot">
+    <div class="seg" role="radiogroup" data-i18n-aria="a11y.lang" aria-label="Change language">
+      <button type="button" role="radio" aria-checked="true" data-lang="en">EN</button>
+      <button type="button" role="radio" aria-checked="false" data-lang="de">DE</button>
+      <button type="button" role="radio" aria-checked="false" data-lang="uk">UA</button>
+    </div>
+    <a class="btn btn--acc" href="#brief"><span data-i18n="cta.start">Start a rebrand</span><svg class="ico ico-plus"><use href="#i-plus"/></svg></a>
+  </div>
+</div>
+
+<main id="top">
+  <!-- Hero -->
+  <section class="hero" data-i18n-aria="a11y.intro" aria-label="Intro">
+    <div class="hero-card" id="hero">
+      <div class="hero-media">
+        <img src="assets/img/hero-poster.jpg" alt="" width="1280" height="720" fetchpriority="high">
+        <video id="hero-video" muted loop playsinline preload="none" aria-hidden="true"
+          data-src-lg="assets/video/loop-720.mp4" data-src-sm="assets/video/loop-540.mp4"></video>
+      </div>
+      <div class="hero-top">
+        <p class="hero-in" style="--d:0" data-i18n="hero.top1">Rebranding studio for brands that have outgrown their skin</p>
+        <p class="hero-in" style="--d:1" data-i18n="hero.top2">Strategy · Naming · Identity · Rollout</p>
+      </div>
+      <div class="hero-body">
+        <h1 class="hero-title split" id="hero-title" style="--base:260ms" data-i18n-lines="hero.title">
+          <span class="ln"><span class="ln-in">New skin.</span></span>
+          <span class="ln"><span class="ln-in thin">Same soul.</span></span>
+        </h1>
+        <div class="hero-row">
+          <p class="hero-lede hero-in" style="--d:3" data-i18n="hero.lede">We rebuild names, marks and systems for companies that grew faster than their brand, and keep what people already love.</p>
+          <div class="hero-cta hero-in" style="--d:4">
+            <a class="btn btn--acc" href="#brief"><span data-i18n="cta.start">Start a rebrand</span><svg class="ico ico-plus"><use href="#i-plus"/></svg></a>
+            <a class="btn btn--line" href="#work"><span data-i18n="hero.see">See transformations</span><svg class="ico ico-arrow"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+        <div class="hero-meta hero-in" style="--d:5">
+          <span data-i18n="hero.m1">Independent studio</span>
+          <span data-i18n="hero.m2">Before → After, since day one</span>
+          <button class="scroll-btn" type="button" id="scroll-btn" data-i18n="hero.m3">Scroll</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stack">
+  <!-- Facts -->
+  <section class="sec" id="facts" aria-labelledby="facts-t">
+    <div class="card">
+      <div class="facts-grid">
+        <div class="facts-label rv">
+          <span class="eyebrow" data-i18n="facts.l1">Selected numbers</span>
+          <span class="eyebrow" data-i18n="facts.l2">Counted, not rounded</span>
+        </div>
+        <div class="odo split" aria-hidden="true">
+          <span class="ln"><span class="ln-in ghost">64</span></span>
+          <span class="ln"><span class="ln-in ghost2">66</span></span>
+          <span class="ln"><span class="ln-in hot">68</span></span>
+        </div>
+        <div class="facts-side">
+          <h2 class="sr" id="facts-t" data-i18n="facts.strong">68 brands moved on with us.</h2>
+          <strong class="rv" data-i18n="facts.strong" aria-hidden="true">68 brands moved on with us.</strong>
+          <p class="lede rv" style="--d:1" data-i18n="facts.lede">From family roasters to listed retailers: each one kept its people and dropped what held it back.</p>
+        </div>
+      </div>
+      <div class="facts-row">
+        <div class="fact rv"><b data-i18n="facts.f1b">9 wks</b><span data-i18n="facts.f1">Average from first call to launch day</span></div>
+        <div class="fact rv" style="--d:1"><b data-i18n="facts.f2b">4 of 5</b><span data-i18n="facts.f2">Clients come back for the rollout</span></div>
+        <div class="fact rv" style="--d:2"><b>0</b><span data-i18n="facts.f3">Templates. Every system starts blank</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Transformations -->
+  <section class="sec" id="work" aria-labelledby="tf-title">
+    <div class="card">
+      <div class="tf-head">
+        <h2 class="tf-title split" id="tf-title" data-i18n-lines="tf.title">
+          <span class="ln"><span class="ln-in was">Before.</span></span>
+          <span class="ln"><span class="ln-in">After.</span></span>
+        </h2>
+        <div class="tf-side">
+          <p class="rv" data-i18n="tf.desc">Same product, same people. Drag the line and see what a rebrand changes.</p>
+          <div class="tabs rv" style="--d:1" role="tablist" data-i18n-aria="tf.tabs" aria-label="Case studies">
+            <button class="tab" type="button" role="tab" aria-selected="true" aria-controls="ba" data-case="0">BERG <small data-i18n="tf.t0">Coffee</small></button>
+            <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="ba" data-case="1" tabindex="-1">STUBE <small data-i18n="tf.t1">Books</small></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tf-grid">
+        <div class="tf-info rv" style="--d:1">
+          <div class="tf-num tf-swap" data-f="num">01</div>
+          <h3 class="tf-name tf-swap" data-f="name">Bergmann's → BERG</h3>
+          <p class="tf-sector tf-swap" data-f="sector">Family coffee roaster, 3 cafés and an online shop</p>
+          <ul class="tf-list tf-swap" data-f="list">
+            <li><span>Name</span>Cut to one strong syllable</li>
+            <li><span>Mark</span>Heavy wordmark, ember origin band</li>
+            <li><span>Scope</span>Naming, identity, packaging</li>
+          </ul>
+        </div>
+
+        <div class="ba rv" id="ba" role="tabpanel" style="--d:2">
+          <div class="ba-layer ba-before">
+            <img src="assets/img/case-berg-before.webp" alt="Bergmann's coffee pouch, before" width="1500" height="1000" data-k="b0">
+            <img src="assets/img/case-stube-before.webp" alt="Bücherstube tote bag, before" width="1500" height="1000" data-k="b1" class="is-hidden" loading="lazy">
+          </div>
+          <div class="ba-layer ba-after">
+            <img src="assets/img/case-berg-after.webp" alt="BERG coffee pouch, after" width="1500" height="1000" data-k="a0">
+            <img src="assets/img/case-stube-after.webp" alt="STUBE tote bag, after" width="1500" height="1000" data-k="a1" class="is-hidden" loading="lazy">
+          </div>
+          <span class="ba-tag ba-tag--b" data-i18n="tf.before">Before</span>
+          <span class="ba-tag ba-tag--a" data-i18n="tf.after">After</span>
+          <span class="ba-line" aria-hidden="true"></span>
+          <button class="ba-knob" type="button" role="slider" data-i18n-aria="tf.slider" aria-label="Compare before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+            <svg class="ico"><use href="#i-drag"/></svg>
+          </button>
+          <span class="ba-hint"><svg class="ico"><use href="#i-drag"/></svg><span data-i18n="tf.hint">Drag to compare</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+  </div><!-- /stack -->
+
+  <!-- Manifesto -->
+  <section class="mani" id="studio" aria-labelledby="mani-t">
+    <h2 class="sr" id="mani-t" data-i18n="mani.sr">Outgrown</h2>
+    <div class="mani-word" aria-hidden="true">
+      <span class="rv" data-i18n="mani.a">Out</span>
+      <span class="mani-photo rv" style="--d:1"><img src="assets/img/manifesto-clay.webp" alt="" width="1100" height="1653" loading="lazy"></span>
+      <span class="thin rv" style="--d:2" data-i18n="mani.b">grown</span>
+    </div>
+    <p class="rv" data-i18n-html="mani.p">Companies change faster than their logos. We bring the brand back level with the business, <em>without losing the people who loved the old one.</em></p>
+  </section>
+
+  <div class="stack">
+  <!-- Services -->
+  <section class="sec" id="services" aria-labelledby="svc-t">
+    <div class="card">
+      <div class="svc-head">
+        <h2 class="h2 split" id="svc-t" data-i18n-lines="svc.title">
+          <span class="ln"><span class="ln-in">What we</span></span>
+          <span class="ln"><span class="ln-in thin">rebuild.</span></span>
+        </h2>
+        <p class="lede rv" data-i18n="svc.lede">Three disciplines, one team. Take one, or let us carry the brand from the first question to the last sign on the door.</p>
+      </div>
+      <div class="tiles">
+        <article class="tile rv">
+          <div class="tile-top"><span class="tile-ico"><svg class="ico"><use href="#i-strategy"/></svg></span><span class="tile-n">01</span></div>
+          <h3 data-i18n="svc.1h">Strategy &amp; naming</h3>
+          <p data-i18n="svc.1p">Find what still works, cut what doesn't, and give it a name people can say.</p>
+          <ul data-i18n-list="svc.1l"><li>Brand audit</li><li>Positioning</li><li>Naming</li><li>Tone of voice</li></ul>
+        </article>
+        <article class="tile rv" style="--d:1">
+          <div class="tile-top"><span class="tile-ico"><svg class="ico"><use href="#i-identity"/></svg></span><span class="tile-n">02</span></div>
+          <h3 data-i18n="svc.2h">Identity systems</h3>
+          <p data-i18n="svc.2p">A mark, a type voice and a colour logic that hold up on a cup and on a billboard.</p>
+          <ul data-i18n-list="svc.2l"><li>Logo &amp; wordmark</li><li>Type &amp; colour</li><li>Packaging</li><li>Guidelines</li></ul>
+        </article>
+        <article class="tile rv" style="--d:2">
+          <div class="tile-top"><span class="tile-ico"><svg class="ico"><use href="#i-rollout"/></svg></span><span class="tile-n">03</span></div>
+          <h3 data-i18n="svc.3h">Rollout &amp; launch</h3>
+          <p data-i18n="svc.3p">Swap the old skin everywhere at once: site, signage, socials, the team's inbox.</p>
+          <ul data-i18n-list="svc.3l"><li>Website</li><li>Signage</li><li>Launch kit</li><li>Team training</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <!-- Marquee -->
+  <div class="marq" data-i18n-aria="marq.cap1" aria-label="Brands that moved on">
+    <div class="marq-track">
+      <div class="marq-set"><span>BERG</span><i></i><span>STUBE</span><i></i><span>Halden</span><i></i><span>NORDA</span><i></i><span>VELLO</span><i></i><span>Orba</span><i></i><span>KASTEN</span><i></i><span>Luma</span><i></i></div>
+      <div class="marq-set" aria-hidden="true"><span>BERG</span><i></i><span>STUBE</span><i></i><span>Halden</span><i></i><span>NORDA</span><i></i><span>VELLO</span><i></i><span>Orba</span><i></i><span>KASTEN</span><i></i><span>Luma</span><i></i></div>
+    </div>
+  </div>
+  <div class="marq-cap"><span data-i18n="marq.cap1">Brands that moved on</span><span data-i18n="marq.cap2">2019 — now</span></div>
+
+  <!-- Process -->
+  <section class="proc" id="process" aria-labelledby="proc-t">
+    <div class="proc-side">
+      <div class="proc-sticky">
+        <h2 class="h2 split" id="proc-t" data-i18n-lines="proc.title">
+          <span class="ln"><span class="ln-in">Nine weeks.</span></span>
+          <span class="ln"><span class="ln-in thin">Four moves.</span></span>
+        </h2>
+        <p class="lede rv" data-i18n="proc.lede">A fixed rhythm, so you always know what lands on your desk next and when you sign it off.</p>
+        <a class="btn btn--line rv" href="#brief" style="--d:1"><span data-i18n="proc.btn">Plan my rebrand</span><svg class="ico ico-arrow"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+    <div class="proc-cards">
+      <article class="pcard" style="--i:0">
+        <div class="pcard-txt"><span class="pcard-wk" data-i18n="proc.1w">Weeks 1–2</span><h3 data-i18n="proc.1h">Listen.</h3><p data-i18n="proc.1p">Interviews with founders, staff and customers. We map what people love and what they forgive.</p></div>
+        <div class="pcard-ph"><img src="assets/img/proc-mood.webp" alt="" width="1400" height="935" loading="lazy"></div>
+      </article>
+      <article class="pcard pcard--clay" style="--i:1">
+        <div class="pcard-txt"><span class="pcard-wk" data-i18n="proc.2w">Weeks 3–4</span><h3 data-i18n="proc.2h">Shed.</h3><p data-i18n="proc.2p">Strategy and name. We decide what goes, what stays, and write it on one page.</p></div>
+        <div class="pcard-ph"><img src="assets/img/proc-wire.webp" alt="" width="1400" height="933" loading="lazy"></div>
+      </article>
+      <article class="pcard pcard--warm" style="--i:2">
+        <div class="pcard-txt"><span class="pcard-wk" data-i18n="proc.3w">Weeks 5–7</span><h3 data-i18n="proc.3h">Shape.</h3><p data-i18n="proc.3p">Mark, type, colour and the first real applications, tested on your actual products.</p></div>
+        <div class="pcard-ph"><img src="assets/img/proc-letterpress.webp" alt="" width="1000" height="1500" loading="lazy"></div>
+      </article>
+      <article class="pcard" style="--i:3">
+        <div class="pcard-txt"><span class="pcard-wk" data-i18n="proc.4w">Weeks 8–9</span><h3 data-i18n="proc.4h">Launch.</h3><p data-i18n="proc.4p">Files, guidelines and a launch day plan. We stay on call for the first month.</p></div>
+        <div class="pcard-ph"><img src="assets/img/proc-press.webp" alt="" width="1000" height="1500" loading="lazy"></div>
+      </article>
+    </div>
+  </section>
+
+  <div class="stack" style="margin-top:var(--sec)">
+  <!-- Brief builder -->
+  <section class="sec" id="brief" aria-labelledby="brief-t">
+    <div class="card">
+      <div class="brief">
+        <div class="brief-form">
+          <h2 class="h2 split" id="brief-t" data-i18n-lines="brief.title">
+            <span class="ln"><span class="ln-in">Build your</span></span>
+            <span class="ln"><span class="ln-in thin">brief.</span></span>
+          </h2>
+          <fieldset class="grp rv">
+            <legend data-i18n="brief.q1">What needs a new skin?</legend>
+            <div class="chips" data-group="scope" data-multi>
+              <button class="chip" type="button" aria-pressed="false" data-v="name" data-img="0"><span data-i18n="brief.name">Name</span><svg class="ico"><use href="#i-plus"/></svg></button>
+              <button class="chip" type="button" aria-pressed="true" data-v="identity" data-img="1"><span data-i18n="brief.identity">Logo &amp; identity</span><svg class="ico"><use href="#i-plus"/></svg></button>
+              <button class="chip" type="button" aria-pressed="false" data-v="packaging" data-img="2"><span data-i18n="brief.packaging">Packaging</span><svg class="ico"><use href="#i-plus"/></svg></button>
+              <button class="chip" type="button" aria-pressed="false" data-v="website" data-img="3"><span data-i18n="brief.website">Website</span><svg class="ico"><use href="#i-plus"/></svg></button>
+              <button class="chip" type="button" aria-pressed="false" data-v="everything" data-img="4"><span data-i18n="brief.everything">Everything</span><svg class="ico"><use href="#i-plus"/></svg></button>
+            </div>
+          </fieldset>
+          <fieldset class="grp rv" style="--d:1">
+            <legend data-i18n="brief.q2">Team size</legend>
+            <div class="chips" data-group="size">
+              <button class="chip" type="button" aria-pressed="false" data-v="1–10">1–10</button>
+              <button class="chip" type="button" aria-pressed="true" data-v="11–50">11–50</button>
+              <button class="chip" type="button" aria-pressed="false" data-v="50+">50+</button>
+            </div>
+          </fieldset>
+          <fieldset class="grp rv" style="--d:2">
+            <legend data-i18n="brief.q3">When</legend>
+            <div class="chips" data-group="when">
+              <button class="chip" type="button" aria-pressed="false" data-v="asap" data-i18n="brief.asap">As soon as possible</button>
+              <button class="chip" type="button" aria-pressed="true" data-v="quarter" data-i18n="brief.quarter">This quarter</button>
+              <button class="chip" type="button" aria-pressed="false" data-v="later" data-i18n="brief.later">Just exploring</button>
+            </div>
+          </fieldset>
+          <div class="brief-out rv" style="--d:3">
+            <p id="brief-text" aria-live="polite"></p>
+            <a class="btn btn--acc" id="brief-send" href="mailto:hello@moult.studio"><span data-i18n="brief.send">Send this brief</span><svg class="ico ico-arrow"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+        <div class="brief-vis rv" style="--d:1" aria-hidden="true">
+          <img src="assets/img/req-type.webp" alt="" width="1400" height="1050" loading="lazy">
+          <img src="assets/img/proc-mood.webp" alt="" width="1400" height="935" loading="lazy" class="is-on">
+          <img src="assets/img/work-norda.webp" alt="" width="1500" height="1000" loading="lazy">
+          <img src="assets/img/work-halden-web.webp" alt="" width="1500" height="1000" loading="lazy">
+          <img src="assets/img/case-berg-after.webp" alt="" width="1500" height="1000" loading="lazy">
+          <span class="brief-cap" id="brief-cap">Logo &amp; identity</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Selected work -->
+  <section class="sec" aria-labelledby="work-t">
+    <div class="card">
+      <div class="work-head">
+        <h2 class="h2 split" id="work-t" data-i18n-lines="work.title">
+          <span class="ln"><span class="ln-in">Selected</span></span>
+          <span class="ln"><span class="ln-in thin">work.</span></span>
+        </h2>
+        <div class="arrows">
+          <button class="arw arw--prev" type="button" data-i18n-aria="work.prev" aria-label="Previous projects" disabled><svg class="ico"><use href="#i-arrow"/></svg></button>
+          <button class="arw arw--next" type="button" data-i18n-aria="work.next" aria-label="Next projects"><svg class="ico"><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+      <div class="rail" id="rail" tabindex="0" data-i18n-aria="work.rail" aria-label="Projects">
+        <a class="wcard rv" href="#work" data-case="0">
+          <div class="wcard-ph"><img src="assets/img/case-berg-after.webp" alt="BERG" width="1500" height="1000" loading="lazy"></div>
+          <div class="wcard-meta"><h3>BERG</h3><small data-i18n="work.c0">Coffee · Packaging</small></div>
+        </a>
+        <a class="wcard rv" href="#work" data-case="1" style="--d:1">
+          <div class="wcard-ph"><img src="assets/img/case-stube-after.webp" alt="STUBE" width="1500" height="1000" loading="lazy"></div>
+          <div class="wcard-meta"><h3>STUBE</h3><small data-i18n="work.c1">Books · Identity</small></div>
+        </a>
+        <a class="wcard rv" href="#case-halden" data-open="halden" data-img="assets/img/work-halden-web.webp" style="--d:2">
+          <div class="wcard-ph"><img src="assets/img/work-halden-web.webp" alt="HALDEN" width="1500" height="1000" loading="lazy"></div>
+          <div class="wcard-meta"><h3>Halden</h3><small data-i18n="work.c2">Cafés · Website</small></div>
+        </a>
+        <a class="wcard rv" href="#case-norda" data-open="norda" data-img="assets/img/work-norda.webp" style="--d:3">
+          <div class="wcard-ph"><img src="assets/img/work-norda.webp" alt="NORDA" width="1500" height="1000" loading="lazy"></div>
+          <div class="wcard-meta"><h3>NORDA</h3><small data-i18n="work.c3">Ceramics · Packaging</small></div>
+        </a>
+        <a class="wcard rv" href="#case-halden" data-open="halden" data-img="assets/img/work-halden-cup.webp" style="--d:4">
+          <div class="wcard-ph"><img src="assets/img/work-halden-cup.webp" alt="HALDEN" width="960" height="640" loading="lazy"></div>
+          <div class="wcard-meta"><h3>Halden</h3><small data-i18n="work.c4">Cafés · Identity</small></div>
+        </a>
+        <a class="wcard wcard--next rv" href="#brief" style="--d:5">
+          <div class="wcard-ph"><b data-i18n-html="work.nextT">Your<br>brand<br>next.</b><svg class="ico"><use href="#i-ne"/></svg></div>
+          <div class="wcard-meta"><h3 data-i18n="cta.start">Start a rebrand</h3><small data-i18n="work.nextS">Reply within 2 days</small></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Journal -->
+  <section class="sec" id="journal" aria-labelledby="jr-t">
+    <div class="card">
+      <div class="jr-head">
+        <h2 class="h2 split" id="jr-t" data-i18n-lines="jr.title">
+          <span class="ln"><span class="ln-in">Journal.</span></span>
+        </h2>
+        <p class="lede rv" data-i18n="jr.lede">Short notes from the studio. Four minutes or less.</p>
+      </div>
+      <ul class="jr" id="jr"></ul>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="sec" id="contact" aria-labelledby="cta-t">
+    <div class="cta">
+      <div class="cta-top"><span data-i18n="cta.t1">Ready when you are</span><span data-i18n="cta.t2">Reply within 2 working days</span></div>
+      <h2 class="cta-title split" id="cta-t" data-i18n-lines="cta.title">
+        <span class="ln"><span class="ln-in">Time to</span></span>
+        <span class="ln"><span class="ln-in thin">shed it.</span></span>
+      </h2>
+      <div class="cta-row">
+        <a class="cta-mail" href="mailto:hello@moult.studio">hello@moult.studio</a>
+        <a class="btn btn--ink" href="#brief"><span data-i18n="cta.start">Start a rebrand</span><svg class="ico ico-plus"><use href="#i-plus"/></svg></a>
+      </div>
+    </div>
+  </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a class="logo" href="#top" aria-label="MOULT">MOULT<i aria-hidden="true"></i></a>
+      <p data-i18n="foot.about">Rebranding studio for brands that have outgrown their skin.</p>
+    </div>
+    <div class="foot-col"><h4 data-i18n="foot.studio">Studio</h4><a href="#work" data-i18n="nav.work">Work</a><a href="#services" data-i18n="nav.services">Services</a><a href="#process" data-i18n="nav.process">Process</a><a href="#journal" data-i18n="nav.journal">Journal</a></div>
+    <div class="foot-col"><h4 data-i18n="foot.contact">Contact</h4><a href="mailto:hello@moult.studio">hello@moult.studio</a><a href="tel:+4318901234">+43 1 890 12 34</a><span data-i18n="foot.addr">Gumpendorfer Str. 21, Vienna</span></div>
+    <div class="foot-col"><h4 data-i18n="foot.follow">Follow</h4><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a><a href="https://www.behance.net/" target="_blank" rel="noopener">Behance</a><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></div>
+  </div>
+  <div class="foot-legal">
+    <span>© 2026 MOULT Studio GmbH</span>
+    <nav data-i18n-aria="foot.legal" aria-label="Legal">
+      <a href="#terms" data-legal="terms" data-i18n="legal.terms">Terms</a>
+      <a href="#privacy" data-legal="privacy" data-i18n="legal.privacy">Privacy</a>
+      <a href="#imprint" data-legal="imprint" data-i18n="legal.imprint">Imprint</a>
+      <button type="button" id="cookie-open" data-i18n="ck.title">Cookie settings</button>
+    </nav>
+  </div>
+</footer>
+
+<div class="cookie" id="cookie" role="dialog" aria-labelledby="cookie-t" aria-hidden="true">
+  <h4 id="cookie-t" data-i18n="ck.title">Cookie settings</h4>
+  <p data-i18n="ck.p">We only use what keeps the site running. Analytics stay off until you switch them on.</p>
+  <div class="tgl"><span data-i18n="ck.ess">Essential</span><button type="button" role="switch" aria-checked="true" disabled data-i18n-aria="ck.ess" aria-label="Essential"></button></div>
+  <div class="tgl"><span data-i18n="ck.ana">Analytics</span><button type="button" role="switch" aria-checked="false" data-ck="analytics" data-i18n-aria="ck.ana" aria-label="Analytics"></button></div>
+  <button class="btn btn--acc" type="button" id="cookie-save" data-i18n="ck.save">Save choice</button>
+</div>
+
+<dialog class="dlg" id="dlg" aria-labelledby="dlg-title">
+  <div class="dlg-in">
+    <button class="dlg-x" type="button" id="dlg-close" data-i18n-aria="a11y.close" aria-label="Close"><svg class="ico"><use href="#i-plus"/></svg></button>
+    <div id="dlg-content"></div>
+  </div>
+</dialog>
+</div>
+
+<script src="js/i18n.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
